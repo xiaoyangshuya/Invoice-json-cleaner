@@ -86,7 +86,8 @@ def clear(text) ->str:
         raise SchemaError("bad_field",f'{inform["currency"]}不是人民币')        #清洗完还是无法判定为CNY，回抛
     return inform
 
-DATAS = [
+if __name__ == "__main__":
+    DATAS = [
     '```json\n{"invoice_no": "A001", "amount": "100元", "currency": "ＲＭＢ"}\n```',
     '好的，结果如下：{"invoice_no": "A002", "amount": "100圆整", "currency": "RMB"}',
     '{"invoice_no": "A003", "amount": "100块", "currency": "人民币",}',
@@ -100,13 +101,13 @@ DATAS = [
     '{"invoice_no": "A011", "amount": 1000, "money": 2000, "货币": "CNY"}',
 ]
 
-for data in DATAS:
-    try:
-        print(clear(data))
-        log_result(True,"ok",str(clear(data)),data)
-    except SchemaError as e:
-        print(f"[{e.code}],{e}")
-        log_result(False, e.code, str(e), data)
-    except Exception as e:
-        print(f"[崩溃:{type(e).__name__}],{e}")
-        log_result(False, f"boom:{type(e).__name__}", str(e), data)
+    for data in DATAS:
+        try:
+            print(clear(data))
+            log_result(True,"ok",str(clear(data)),data)
+        except SchemaError as e:
+            print(f"[{e.code}],{e}")
+            log_result(False, e.code, str(e), data)
+        except Exception as e:
+            print(f"[崩溃:{type(e).__name__}],{e}")
+            log_result(False, f"boom:{type(e).__name__}", str(e), data)
