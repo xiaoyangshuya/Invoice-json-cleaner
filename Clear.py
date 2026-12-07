@@ -75,7 +75,7 @@ def clear(text) ->str:
     except (ValueError, TypeError):              #清洗完还不是数字，很可能是1万元这种错误写法
         raise SchemaError("bad_field", f"{inform.get('amount')}不是一个数字") from None
     inform["amount"] = amount
-    if not math.isfinite(amount) or amount <= 0         #结合实际情况考虑，不可能是负数
+    if not math.isfinite(amount) or amount <= 0:        #结合实际情况考虑，不可能是负数
         raise SchemaError("bad_field", f"金额有误（NaN或无穷大或非正数或布尔值），原始值：{inform.get('amount')}") from None
     cur = inform["currency"]
     if not isinstance(cur, str):
